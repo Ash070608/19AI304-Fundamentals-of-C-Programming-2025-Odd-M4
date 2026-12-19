@@ -41,7 +41,61 @@
 ### Step 14: 
   Stop
 # Program:
+#include <stdio.h>
+
+int main()
+{
+    int d, m, y, max, valid = 1;
+
+    printf("Enter date (DD/MM/YYYY): ");
+    scanf("%d/%d/%d", &d, &m, &y);
+
+    if (y < 1 || m < 1 || m > 12 || d < 1)
+    {
+        valid = 0;
+    }
+    else
+    {
+        if (m == 4 || m == 6 || m == 9 || m == 11)
+        {
+            max = 30;
+        }
+        else if (m == 2)
+        {
+            if ((y % 4 == 0 && y % 100 != 0) || (y % 400 == 0))
+            {
+                max = 29;
+            }
+            else
+            {
+                max = 28;
+            }
+        }
+        else
+        {
+            max = 31;
+        }
+
+        if (d > max)
+        {
+            valid = 0;
+        }
+    }
+
+    if (valid == 1)
+    {
+        printf("Valid date");
+    }
+    else
+    {
+        printf("Invalid date");
+    }
+
+    return 0;
+}
 # Output:
+Enter date (DD/MM/YYYY): 29/02/2024
+Valid date
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -89,7 +143,51 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 13: 
   Stop
 # Program:
+#include <stdio.h>
+
+int max(int a, int b)
+{
+    if (a > b)
+    {
+        return a;
+    }
+    else
+    {
+        return b;
+    }
+}
+
+int min(int a, int b)
+{
+    if (a < b)
+    {
+        return a;
+    }
+    else
+    {
+        return b;
+    }
+}
+
+int main()
+{
+    int x, y, big, small;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &x, &y);
+
+    big = max(x, y);
+    small = min(x, y);
+
+    printf("Maximum = %d\n", big);
+    printf("Minimum = %d", small);
+
+    return 0;
+}
 # Output:
+Enter two numbers: 15 28
+Maximum = 28
+Minimum = 15
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -137,7 +235,41 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11: 
  Stop
 # Program:
+#include <stdio.h>
+
+float ctof(float c)
+{
+    return (c * 9 / 5) + 32;
+}
+
+float ftoc(float f)
+{
+    return (f - 32) * 5 / 9;
+}
+
+int main()
+{
+    float c, f, res1, res2;
+
+    printf("Enter temperature in Celsius: ");
+    scanf("%f", &c);
+
+    printf("Enter temperature in Fahrenheit: ");
+    scanf("%f", &f);
+
+    res1 = ctof(c);
+    res2 = ftoc(f);
+
+    printf("%.2f Celsius = %.2f Fahrenheit\n", c, res1);
+    printf("%.2f Fahrenheit = %.2f Celsius", f, res2);
+
+    return 0;
+}
 # Output:
+Enter temperature in Celsius: 37
+Enter temperature in Fahrenheit: 98.6
+37.00 Celsius = 98.60 Fahrenheit
+98.60 Fahrenheit = 37.00 Celsius
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -185,7 +317,71 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7: 
   Stop
 # Program:
+#include <stdio.h>
+
+void spiralPrint(int a[4][4], int r, int c)
+{
+    int top = 0, bottom = r - 1, left = 0, right = c - 1, i;
+
+    while (top <= bottom && left <= right)
+    {
+        for (i = left; i <= right; i++)
+        {
+            printf("%d ", a[top][i]);
+        }
+        top++;
+
+        for (i = top; i <= bottom; i++)
+        {
+            printf("%d ", a[i][right]);
+        }
+        right--;
+
+        if (top <= bottom)
+        {
+            for (i = right; i >= left; i--)
+            {
+                printf("%d ", a[bottom][i]);
+            }
+            bottom--;
+        }
+
+        if (left <= right)
+        {
+            for (i = bottom; i >= top; i--)
+            {
+                printf("%d ", a[i][left]);
+            }
+            left++;
+        }
+    }
+}
+
+int main()
+{
+    int a[4][4], i, j;
+
+    printf("Enter the 4x4 matrix elements:\n");
+    for (i = 0; i < 4; i++)
+    {
+        for (j = 0; j < 4; j++)
+        {
+            scanf("%d", &a[i][j]);
+        }
+    }
+
+    printf("Spiral order: ");
+    spiralPrint(a, 4, 4);
+
+    return 0;
+}
 # Output:
+Enter the 4x4 matrix elements:
+1 2 3 4
+5 6 7 8
+9 10 11 12
+13 14 15 16
+Spiral order: 1 2 3 4 8 12 16 15 14 13 9 5 6 7 11 10
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -220,7 +416,55 @@ To build a C program to convert a string as described above, using a user-define
 ### Step 6: 
  Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+
+void convert(char s[])
+{
+    int i, len = strlen(s);
+
+    if (s[0] >= 'a' && s[0] <= 'z')
+    {
+        s[0] = s[0] - 32;
+    }
+
+    if (s[len - 1] >= 'a' && s[len - 1] <= 'z')
+    {
+        s[len - 1] = s[len - 1] - 32;
+    }
+
+    for (i = 0; i < len; i++)
+    {
+        if (s[i] == ' ')
+        {
+            if (i > 0 && s[i - 1] >= 'a' && s[i - 1] <= 'z')
+            {
+                s[i - 1] = s[i - 1] - 32;
+            }
+            if (i < len - 1 && s[i + 1] >= 'a' && s[i + 1] <= 'z')
+            {
+                s[i + 1] = s[i + 1] - 32;
+            }
+        }
+    }
+}
+
+int main()
+{
+    char str[100];
+
+    printf("Enter a string: ");
+    gets(str);
+
+    convert(str);
+
+    printf("Converted string: %s", str);
+
+    return 0;
+}
 # Output:
+Enter a string: hello good morning world
+Converted string: HellO GooD MorninG WorlD
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
